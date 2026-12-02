@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortis · Rule-bound trading agents for Elysium</title>
+<meta name="description" content="Fortis converts a plain-language plan into a rule-bound agent bound for Elysium, backed by a board that never sleeps.">
+<meta name="theme-color" content="#131313">
+<meta property="og:title" content="Fortis · Rule-bound trading agents for Elysium">
+<meta property="og:description" content="Describe the plan, rehearse on history, launch when results hold.">
+<meta property="og:site_name" content="Fortis">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://fortisagent.xyz/assets/logo-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<canvas class="bgfx" id="bgfx" aria-hidden="true"></canvas>
+<div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- Sticky head: contract slot + navigation -->
+<div class="head" id="top">
+  <div class="ca" id="ca" data-branch="absent">
+    <div class="ca-in">
+      <span class="ca-label">Contract</span>
+      <button class="ca-val" id="caBtn" type="button"><span class="ca-text" id="caText"></span></button>
+      <span class="ca-hint" id="caHint" aria-live="polite"></span>
+      <a class="ca-ex" id="caEx" hidden target="_blank" rel="noreferrer noopener">Explorer</a>
+    </div>
+  </div>
+
+  <div class="bar">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Fortis home">
+        <img src="/assets/logo-64.png" width="28" height="28" alt="" class="brand-mark">
+        <span class="brand-name">Fortis</span>
+      </a>
+      <div class="nav-right-wrap">
+        <div class="nav-links" id="navLinks">
+          <a href="#market">Board</a>
+          <a href="#pipeline">Pipeline</a>
+          <a href="#network">Network</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="nav-right">
+          <div class="social" id="social"></div>
+          <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<main>
+  <!-- HERO: centred stack -->
+  <header class="hero">
+    <div class="halo" data-depth="0.12" aria-hidden="true"></div>
+    <div class="wrap-4xl hero-stack">
+      <div class="orb-wrap" aria-hidden="true">
+        <div class="ring r1" data-depth="0.08"></div>
+        <div class="ring r2" data-depth="0.16"></div>
+        <div class="orb" data-depth="0.26"><img src="/assets/logo-512.png" width="512" height="512" alt=""></div>
+        <div class="chip c1" data-depth="0.40"><b data-reg="chain.currency"></b><span>gas</span></div>
+        <div class="chip c2" data-depth="0.46"><b data-reg="chain.chainId"></b><span>chain</span></div>
+      </div>
+      <span class="pill reveal"><i class="dot"></i>Live market feed</span>
+      <h1 class="display reveal" style="--i:1">Agents that trade inside the lines you draw.</h1>
+      <p class="lede reveal" style="--i:2">Fortis converts a plain-language plan into a rule-bound agent bound for Elysium. Rehearse against past candles, tighten limits, then flip the switch once results look sound.</p>
+      <div class="cta reveal" style="--i:3">
+        <a class="btn btn-primary" href="#market">Watch the board</a>
+        <a class="btn btn-ghost" href="#pipeline">See the pipeline</a>
+      </div>
+
+      <div class="composer reveal" style="--i:4">
+        <div class="tabs tabs-flat" role="tablist" aria-label="Pipeline preview" id="heroTabs">
+          <button role="tab" aria-selected="true" data-k="0" type="button">Sketch</button>
+          <button role="tab" aria-selected="false" data-k="1" type="button">Rehearse</button>
+          <button role="tab" aria-selected="false" data-k="2" type="button">Launch</button>
+        </div>
+        <p class="composer-text" id="heroText" aria-live="polite"></p>
+        <div class="composer-strip">
+          <span class="muted">Illustration only</span>
+          <span class="grow"></span>
+          <span>limits fixed</span><span>history replayed</span><span>funds stay yours</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATS + TICKER: one joined band -->
+  <section class="band stats" aria-label="At a glance">
+    <div class="stats-grid">
+      <div class="stat" data-spot><p class="display stat-n" data-count="99901">99901</p><p class="stat-l">Elysium chain id</p></div>
+      <div class="stat" data-spot><p class="display stat-n" data-count="10">10</p><p class="stat-l">Board slots, total</p></div>
+      <div class="stat" data-spot><p class="display stat-n" data-count="60" data-suffix="s">60s</p><p class="stat-l">Refresh cadence</p></div>
+      <div class="stat" data-spot><p class="display stat-n">HYPE</p><p class="stat-l">Native gas coin</p></div>
+    </div>
+    <div class="marquee" aria-label="Live ticker"><div class="marquee-track" id="tickerTrack"></div></div>
+  </section>
+
+  <!-- MARKET BOARD -->
+  <section class="sec wrap" id="market">
+    <div class="sec-head reveal">
+      <span class="kicker">Market board</span>
+      <h2 class="display">What Elysium is trading, right now.</h2>
+      <p>Slot one belongs to the Fortis token. Beneath it sit the nine busiest pools, ranked by 24h volume.</p>
+    </div>
+
+    <div class="panel reveal" style="--i:1">
+      <div class="panel-top">
+        <div class="tabs" role="tablist" aria-label="Order rows">
+          <button role="tab" aria-selected="true" data-sort="volume" type="button">Volume</button>
+          <button role="tab" aria-selected="false" data-sort="gainers" type="button">Momentum</button>
+          <button role="tab" aria-selected="false" data-sort="liquidity" type="button">Depth</button>
+        </div>
+        <span class="pill pill-sm"><i class="dot"></i><span id="feedState">Syncing</span></span>
+      </div>
+      <div class="cols" aria-hidden="true">
+        <span>#</span><span>Token</span><span class="r">Price</span><span class="r">24h</span><span class="r hide-sm">Volume</span><span class="r hide-sm">Liquidity</span><span></span>
+      </div>
+      <div class="board" id="board" role="list"></div>
+      <p class="board-note" id="boardNote" role="status"></p>
+    </div>
+  </section>
+
+  <!-- PIPELINE (band) -->
+  <section class="band" id="pipeline">
+    <div class="sec wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Pipeline</span>
+        <h2 class="display">Idea in, working agent out.</h2>
+        <p>Four stages, one path. Each stage leaves a record worth reading first.</p>
+      </div>
+      <div class="grid g4">
+        <article class="card reveal" data-spot style="--i:0"><span class="kicker">Stage 01</span><h3 class="display">Sketch</h3><p>Type the idea as a line of prose, or begin from a template. Choose venue plus tolerable loss caps.</p></article>
+        <article class="card reveal" data-spot style="--i:1"><span class="kicker">Stage 02</span><h3 class="display">Rehearse</h3><p>Replay history candle by candle. Study equity, drawdown, each fill.</p></article>
+        <article class="card reveal" data-spot style="--i:2"><span class="kicker">Stage 03</span><h3 class="display">Tighten</h3><p>An AI reviewer critiques the rules and offers edits. Retain useful ones, discard others.</p></article>
+        <article class="card reveal" data-spot style="--i:3"><span class="kicker">Stage 04</span><h3 class="display">Launch</h3><p>Begin in simulation. Graduate to live orders across Elysium once rehearsals satisfy you.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section class="sec wrap" id="features">
+    <div class="sec-head reveal">
+      <span class="kicker">Principles</span>
+      <h2 class="display">Built to stay inside its limits.</h2>
+    </div>
+    <div class="grid g3">
+      <article class="card reveal" data-spot style="--i:0"><h3 class="display">Limits first</h3><p>Size, loss ceiling and cool-down are fixed ahead of order one; no rule can be crossed.</p></article>
+      <article class="card reveal" data-spot style="--i:1"><h3 class="display">Plain-language setup</h3><p>Zero scripting. Describe the behaviour wanted, then inspect the rules it becomes.</p></article>
+      <article class="card reveal" data-spot style="--i:2"><h3 class="display">Always-on board</h3><p>Public pool data flows around the clock, whatever the status of any token announcement.</p></article>
+      <article class="card reveal" data-spot style="--i:3"><h3 class="display">Native to Elysium</h3><p>Shaped around HYPE gas, chain id 99901 plus open explorer access.</p></article>
+      <article class="card reveal" data-spot style="--i:4"><h3 class="display">Readable trail</h3><p>Every rehearsal and order leaves a plain record, making results auditable instead of merely believed.</p></article>
+      <article class="card reveal" data-spot style="--i:5"><h3 class="display">Self-custody</h3><p>Funds remain in custody you control until a configured agent is told to move them.</p></article>
+    </div>
+  </section>
+
+  <!-- NETWORK (band) -->
+  <section class="band" id="network">
+    <div class="sec wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Network</span>
+        <h2 class="display">Where Fortis lives.</h2>
+        <p>Every figure below is read from a lone register record, so one edit refreshes everything.</p>
+      </div>
+      <div class="net">
+        <div class="card net-list reveal" data-spot><dl id="netList"></dl></div>
+        <div class="card net-ca reveal" data-spot style="--i:1">
+          <span class="kicker">Token contract</span>
+          <div class="net-ca-val" id="netCa"></div>
+          <p id="netCaNote"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="sec wrap-4xl" id="roadmap">
+    <div class="sec-head reveal">
+      <span class="kicker">Roadmap</span>
+      <h2 class="display">Shipped, shaping, and still ahead.</h2>
+    </div>
+    <ol class="road">
+      <li class="reveal" data-spot style="--i:0"><span class="n">1</span><span class="t">Live market board and ticker</span><span class="tag tag-live">Live</span></li>
+      <li class="reveal" data-spot style="--i:1"><span class="n">2</span><span class="t">Plain-language agent builder</span><span class="tag">Shaping</span></li>
+      <li class="reveal" data-spot style="--i:2"><span class="n">3</span><span class="t">Historical rehearsal engine with full fill records</span><span class="tag">Shaping</span></li>
+      <li class="reveal" data-spot style="--i:3"><span class="n">4</span><span class="t">Simulation mode using practice funds</span><span class="tag">Ahead</span></li>
+      <li class="reveal" data-spot style="--i:4"><span class="n">5</span><span class="t">Live order execution, Elysium-native</span><span class="tag">Ahead</span></li>
+    </ol>
+  </section>
+
+  <!-- FAQ: heading left, divided list right -->
+  <section class="sec wrap faq-wrap" id="faq">
+    <div class="sec-head reveal">
+      <span class="kicker">Questions</span>
+      <h2 class="display">Short answers.</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal" style="--i:0"><summary>Where does the board data come from?<span class="pm" aria-hidden="true"></span></summary><div><p>Public pool statistics for Elysium, pulled each sixty seconds whenever this tab is visible. If a pull fails, the final good figures remain.</p></div></details>
+      <details class="reveal" style="--i:1"><summary>Why does slot one look blank?<span class="pm" aria-hidden="true"></span></summary><div><p>That slot belongs to the Fortis token. It populates once a contract address is published; until then the brand mark holds the spot.</p></div></details>
+      <details class="reveal" style="--i:2"><summary>Who holds the funds?<span class="pm" aria-hidden="true"></span></summary><div><p>The design keeps assets with their owner. Each agent acts solely within configured limits, and a stop switch is always available.</p></div></details>
+      <details class="reveal" style="--i:3"><summary>Is this financial advice?<span class="pm" aria-hidden="true"></span></summary><div><p>No. The board is information and rehearsal is simulation. Past candles guarantee nothing.</p></div></details>
+    </div>
+  </section>
+
+  <!-- CLOSING CALL (band) -->
+  <section class="band cta-band">
+    <div class="wrap-5xl cta-in reveal">
+      <h2 class="display">Draw your lines. Let automation honour them.</h2>
+      <p>Watch the board as construction continues.</p>
+      <div class="grid g3 cta-cards">
+        <div class="card"><span class="kicker">01</span><p>Rules before orders</p></div>
+        <div class="card"><span class="kicker">02</span><p>History before capital</p></div>
+        <div class="card"><span class="kicker">03</span><p>Records before trust</p></div>
+      </div>
+      <div class="cta" style="justify-content:center">
+        <a class="btn btn-primary btn-lg" href="#market">Watch the board</a>
+        <a class="btn btn-ghost btn-lg" href="#pipeline">See the pipeline</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-brand-col">
+      <a class="brand" href="#top" aria-label="Fortis home"><img src="/assets/logo-64.png" width="28" height="28" alt="" class="brand-mark"><span class="brand-name">Fortis</span></a>
+      <p class="foot-blurb">Rule-bound trading agents for Elysium.</p>
+      <div class="social" id="socialFoot"></div>
+    </div>
+    <div><p class="kicker faint">Product</p><ul><li><a href="#market">Market board</a></li><li><a href="#pipeline">Pipeline</a></li><li><a href="#features">Principles</a></li></ul></div>
+    <div><p class="kicker faint">Learn</p><ul><li><a href="#roadmap">Roadmap</a></li><li><a href="#faq">Questions</a></li><li><a href="#network">Network</a></li></ul></div>
+    <div><p class="kicker faint">Links</p><ul id="footLinks"></ul></div>
+  </div>
+  <p class="foot-note">Pool data comes from public market feeds. Information only, never financial advice. fortisagent.xyz</p>
+</footer>
+
+</body>
+</html>
